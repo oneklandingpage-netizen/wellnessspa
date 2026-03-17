@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Wellness Spa | Exclusive Massage & Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8D5A0;
+            --black: #080808;
+            --surface: #111111;
+            --surface2: #1A1A1A;
+            --border: #2C2C2C;
+            --text: #F0EAD6;
+            --muted: #888880;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { overflow-x: hidden; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--text);
+            font-weight: 300;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+        .gold { color: var(--gold); }
+        .gold-border { border-color: var(--gold); }
+        .gold-bg { background-color: var(--gold); }
+
+        /* Thin gold divider */
+        .divider {
+            width: 60px; height: 1px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* Service cards */
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            padding: 20px;
+        }
+        @media (min-width: 640px) {
+            .service-card { padding: 28px; }
+        }
+        .service-card:hover, .service-card.active {
+            border-color: var(--gold);
+            background: var(--surface2);
+        }
+        .service-card.active .card-label { color: var(--gold); }
+
+        /* Therapist cards */
+        .therapist-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+        .therapist-card.active { border-color: var(--gold); }
+
+        /* Form inputs */
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+            border-radius: 2px;
+        }
+        .form-input:focus { border-color: var(--gold); }
+        .form-input::placeholder { color: var(--muted); }
+        .form-input option { background: var(--surface2); }
+
+        /* Radio custom */
+        input[type="radio"] { accent-color: var(--gold); }
+
+        /* Cart bar */
+        #cart {
+            background: rgba(10,10,10,0.97);
+            border-top: 1px solid var(--gold);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Scroll snap */
+        .snap-scroll { scroll-snap-type: x mandatory; }
+        .snap-item { scroll-snap-align: start; }
+
+        /* Splash */
+        #splash {
+            background: var(--black);
+            transition: opacity 1s ease;
+        }
+        #splash::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('banner.jpg') center/cover no-repeat;
+            opacity: 0.25;
+        }
+        body.splash-active { overflow: hidden; }
+
+        /* Section label style */
+        .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* Gold button */
+        .btn-gold {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 13px 24px;
+            transition: all 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-gold:hover, .btn-gold:active {
+            background: var(--gold);
+            color: var(--black);
+        }
+        .btn-gold-fill {
+            display: block;
+            background: var(--gold);
+            color: var(--black);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 16px 24px;
+            border: 1px solid var(--gold);
+            transition: all 0.3s;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-gold-fill:hover, .btn-gold-fill:active { background: var(--gold-light); }
+        .btn-gold-fill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Nav */
+        nav {
+            background: rgba(8,8,8,0.95);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Pulse ring on splash */
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+            70% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
+            100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+        }
+        .pulse-ring { animation: ring 2s infinite; }
+    </style>
+</head>
+<body class="splash-active">
+
+    <!-- AUDIO -->
+    <audio id="spa-audio" loop>
+        <source src="sound.mp3.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SPLASH -->
+    <div id="splash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center cursor-pointer overflow-hidden" onclick="enterSite()">
+        <div class="relative z-10 text-center w-full px-8">
+            <p class="section-label mb-5 tracking-[0.3em]">Welcome to</p>
+            <h1 class="font-light text-white mb-2 tracking-widest leading-tight" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,10vw,6rem)">SR WELLNESS</h1>
+            <h2 class="font-light text-white mb-2 tracking-wider" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,5vw,2rem)">Spa & Massage</h2>
+            <div class="divider my-5"></div>
+            <p class="text-xs tracking-widest text-[#888] mb-10 uppercase font-light">Professional · Exclusive · 24/7</p>
+            <button class="btn-gold pulse-ring">Enter Experience</button>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div>
+            <h1 class="text-lg tracking-[0.3em] font-light text-white" style="font-family:'Cormorant Garamond',serif">SR WELLNESS SPA</h1>
+        </div>
+        <p class="section-label hidden md:block">Available 24/7</p>
+    </nav>
+
+    <!-- BANNER HERO -->
+    <header class="relative w-full overflow-hidden" style="height: 90vh;">
+        <img src="banner.jpg" alt="SR Wellness Spa" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(8,8,8,0.3) 0%, rgba(8,8,8,0.5) 60%, rgba(8,8,8,1) 100%);"></div>
+        <div class="absolute bottom-0 left-0 right-0 z-10 text-center pb-10 px-6">
+            <p class="section-label mb-3">Silang, Cavite · Philippines</p>
+            <h2 class="font-light text-white mb-3 leading-tight" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,8vw,5rem)">
+                Escape the Noise.<br><em>Discover Serenity.</em>
+            </h2>
+            <div class="divider my-5"></div>
+            <p class="text-xs tracking-wider text-[#aaa] mb-8 font-light">Premium Home & Hotel Massage · Available Around the Clock</p>
+            <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="btn-gold">
+                Reserve Now — 10% Off
+            </button>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="py-24 px-6 max-w-3xl mx-auto text-center">
+        <p class="section-label mb-6">Our Philosophy</p>
+        <h3 class="font-light gold mb-4" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,2.5rem)">The SR Wellness Standard</h3>
+        <div class="divider mb-8"></div>
+        <p class="text-[var(--muted)] leading-loose text-sm font-light tracking-wide">
+            "Your comfort is our priority. Our journey began in Buho, Silang, where we saw a need for a professional wellness center that prioritizes safety, cleanliness, and genuine therapeutic results. Every member of our team is hand-picked for their expertise."
+        </p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-20 px-6" style="background: var(--surface);">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <p class="section-label mb-4">Step 01</p>
+                <h3 class="font-light text-white" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,2.5rem)">Select Your Service</h3>
+                <div class="divider mt-5"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="selectService('Full Body Massage', 799, this)" class="service-card text-left group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-light card-label text-white mb-1" style="font-family:'Cormorant Garamond',serif">Full Body Massage</h4>
+                            <p class="text-xs tracking-widest text-[var(--muted)]">90 MINUTES</p>
+                        </div>
+                        <span class="gold text-xl font-light" style="font-family:'Cormorant Garamond',serif">₱799</span>
+                    </div>
+                    <div class="mt-4 h-px bg-[var(--border)] group-hover:bg-[var(--gold)] transition-colors"></div>
+                    <p class="mt-4 text-xs text-[var(--muted)] font-light">Full relaxation from head to toe with premium oils.</p>
+                </button>
+
+                <button onclick="selectService('Combination Massage', 599, this)" class="service-card text-left group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-light card-label text-white mb-1" style="font-family:'Cormorant Garamond',serif">Combination Massage</h4>
+                            <p class="text-xs tracking-widest text-[var(--muted)]">60 MINUTES</p>
+                        </div>
+                        <span class="gold text-xl font-light" style="font-family:'Cormorant Garamond',serif">₱599</span>
+                    </div>
+                    <div class="mt-4 h-px bg-[var(--border)] group-hover:bg-[var(--gold)] transition-colors"></div>
+                    <p class="mt-4 text-xs text-[var(--muted)] font-light">A blend of Swedish and deep tissue techniques.</p>
+                </button>
+
+                <button onclick="selectService('Signature Massage', 1199, this)" class="service-card text-left group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-light card-label text-white mb-1" style="font-family:'Cormorant Garamond',serif">2-Hour Signature</h4>
+                            <p class="text-xs tracking-widest text-[var(--muted)]">120 MINUTES</p>
+                        </div>
+                        <span class="gold text-xl font-light" style="font-family:'Cormorant Garamond',serif">₱1,199</span>
+                    </div>
+                    <div class="mt-4 h-px bg-[var(--border)] group-hover:bg-[var(--gold)] transition-colors"></div>
+                    <p class="mt-4 text-xs text-[var(--muted)] font-light">Our most indulgent session — the full SR experience.</p>
+                </button>
+
+                <button onclick="selectService('Korean Muguk Boyang', 1500, this)" class="service-card text-left group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-xl font-light card-label text-white mb-1" style="font-family:'Cormorant Garamond',serif">Korean Muguk Boyang</h4>
+                            <p class="text-xs tracking-widest text-[var(--muted)]">90 MINUTES</p>
+                        </div>
+                        <span class="gold text-xl font-light" style="font-family:'Cormorant Garamond',serif">₱1,500</span>
+                    </div>
+                    <div class="mt-4 h-px bg-[var(--border)] group-hover:bg-[var(--gold)] transition-colors"></div>
+                    <p class="mt-4 text-xs text-[var(--muted)] font-light">Traditional Korean restorative therapy for deep healing.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- THERAPISTS -->
+    <section class="py-20" style="background: var(--black);">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <p class="section-label mb-4">Step 02</p>
+                <h3 class="font-light text-white" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,2.5rem)">Choose Your Therapist</h3>
+                <div class="divider mt-5"></div>
+            </div>
+        </div>
+        <div class="flex overflow-x-auto gap-4 pb-4 snap-scroll px-6" style="scrollbar-width:none;-ms-overflow-style:none;">
+            <div style="display:none"></div><!-- spacer trick for end padding -->
+
+
+                <div class="therapist-card snap-item p-5 text-center flex-shrink-0 rounded-sm" style="width:200px">
+                    <div class="w-24 h-24 mx-auto rounded-full mb-4 overflow-hidden border border-[var(--border)]">
+                        <img src="ysabelle.jpg" alt="Ysabelle" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-light text-white mb-1" style="font-family:'Cormorant Garamond',serif">Ysabelle</h4>
+                    <p class="text-xs tracking-wider text-[var(--muted)] mb-4">STRESS RELIEF EXPERT</p>
+                    <button onclick="selectTherapist('Ysabelle', this.closest('.therapist-card'))" class="btn-gold w-full py-2 px-2">Select</button>
+                </div>
+
+                <div class="therapist-card snap-item p-5 text-center flex-shrink-0 rounded-sm" style="width:200px">
+                    <div class="w-24 h-24 mx-auto rounded-full mb-4 overflow-hidden border border-[var(--border)]">
+                        <img src="dimson.jpg" alt="Dimson" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-light text-white mb-1" style="font-family:'Cormorant Garamond',serif">Dimson</h4>
+                    <p class="text-xs tracking-wider text-[var(--muted)] mb-4">DEEP TISSUE SPECIALIST</p>
+                    <button onclick="selectTherapist('Dimson', this.closest('.therapist-card'))" class="btn-gold w-full py-2 px-2">Select</button>
+                </div>
+
+                <div class="therapist-card snap-item p-5 text-center flex-shrink-0 rounded-sm" style="width:200px">
+                    <div class="w-24 h-24 mx-auto rounded-full mb-4 overflow-hidden border border-[var(--border)]">
+                        <img src="ryan.jpg" alt="Ryan" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-light text-white mb-1" style="font-family:'Cormorant Garamond',serif">Ryan</h4>
+                    <p class="text-xs tracking-wider text-[var(--muted)] mb-4">VENTOSA EXPERT</p>
+                    <button onclick="selectTherapist('Ryan', this.closest('.therapist-card'))" class="btn-gold w-full py-2 px-2">Select</button>
+                </div>
+
+                <div class="therapist-card snap-item p-5 text-center flex-shrink-0 rounded-sm" style="width:200px">
+                    <div class="w-24 h-24 mx-auto rounded-full mb-4 overflow-hidden border border-[var(--border)]">
+                        <img src="carlo.jpg" alt="Carlo" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-lg font-light text-white mb-1" style="font-family:'Cormorant Garamond',serif">Carlo</h4>
+                    <p class="text-xs tracking-wider text-[var(--muted)] mb-4">TRADITIONAL HILOT</p>
+                    <button onclick="selectTherapist('Carlo', this.closest('.therapist-card'))" class="btn-gold w-full py-2 px-2">Select</button>
+                </div>
+
+        </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking-form" class="py-20 px-6" style="background: var(--surface);">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-14">
+                <p class="section-label mb-4">Step 03</p>
+                <h3 class="font-light text-white" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,2.5rem)">Booking Details</h3>
+                <div class="divider mt-5"></div>
+            </div>
+
+            <form id="bookingForm" class="space-y-6" onsubmit="submitBooking(event)">
+
+                <!-- Web3Forms -->
+                <input type="hidden" name="access_key" value="a5d49404-f95f-4c62-b513-87be4f245170">
+                <input type="hidden" name="subject" value="New Booking Request — SR Wellness Spa">
+                <input type="hidden" name="from_name" value="SR Wellness Spa Website">
+                <input type="hidden" name="replyto" value="jamesdane992@gmail.com">
+                <input type="hidden" id="formService" name="Selected Service" value="">
+                <input type="hidden" id="formDuration" name="Duration" value="">
+                <input type="hidden" id="formTherapist" name="Selected Therapist" value="">
+                <input type="hidden" id="formPrice" name="Price" value="">
+
+                <!-- Full Name -->
+                <div>
+                    <label class="section-label block mb-2">Full Name <span class="text-red-400">*</span></label>
+                    <input type="text" name="Full Name" required placeholder="e.g. Juan Dela Cruz" class="form-input">
+                </div>
+
+                <!-- Mobile -->
+                <div>
+                    <label class="section-label block mb-2">Mobile Number <span class="text-red-400">*</span></label>
+                    <input type="tel" name="Mobile Number" required placeholder="e.g. 09XX XXX XXXX" class="form-input">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="section-label block mb-2">Email Address <span class="text-red-400">*</span></label>
+                    <input type="email" name="email" required placeholder="e.g. you@email.com" class="form-input">
+                </div>
+
+                <!-- Selected Service display -->
+                <div>
+                    <label class="section-label block mb-2">Selected Service</label>
+                    <div id="serviceDisplay" class="form-input text-[var(--muted)] italic">— Select a service above —</div>
+                </div>
+
+                <!-- Duration display -->
+                <div>
+                    <label class="section-label block mb-2">Duration</label>
+                    <div id="durationDisplay" class="form-input text-[var(--muted)] italic">— Auto-filled —</div>
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <label class="section-label block mb-3">Location <span class="text-red-400">*</span></label>
+                    <div class="flex gap-8">
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light">
+                            <input type="radio" name="Location Type" value="In-House" onchange="toggleAddress(this.value)" required>
+                            In-House
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light">
+                            <input type="radio" name="Location Type" value="Outside (Home / Hotel)" onchange="toggleAddress(this.value)">
+                            Outside (Home / Hotel)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Address (conditional) -->
+                <div id="addressField" class="hidden">
+                    <label class="section-label block mb-2">Complete Address <span class="text-red-400">*</span></label>
+                    <input type="text" id="completeAddress" name="Complete Address" placeholder="House No., Street, Barangay, City" class="form-input">
+                </div>
+
+                <!-- Date & Time -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="section-label block mb-2">Preferred Date <span class="text-red-400">*</span></label>
+                        <input type="date" name="Preferred Date" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="section-label block mb-2">Preferred Time <span class="text-red-400">*</span></label>
+                        <select name="Preferred Time" id="timeSelect" required class="form-input">
+                            <option value="">— Select Time —</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Therapist display -->
+                <div>
+                    <label class="section-label block mb-2">Selected Therapist</label>
+                    <div id="therapistDisplay" class="form-input text-[var(--muted)] italic">— Select a therapist above —</div>
+                </div>
+
+                <!-- Payment -->
+                <div>
+                    <label class="section-label block mb-3">Payment Method <span class="text-red-400">*</span></label>
+                    <div class="flex gap-8 flex-wrap">
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light">
+                            <input type="radio" name="Payment Method" value="GCash" required> GCash
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light">
+                            <input type="radio" name="Payment Method" value="Maya"> Maya
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light">
+                            <input type="radio" name="Payment Method" value="Cash"> Cash
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-gold-fill mt-4">
+                    CONFIRM BOOKING
+                </button>
+            </form>
+
+            <!-- Success -->
+            <div id="successMsg" class="hidden text-center py-16">
+                <div class="divider mb-8"></div>
+                <h4 class="text-4xl font-light gold mb-4" style="font-family:'Cormorant Garamond',serif">Booking Received</h4>
+                <p class="text-sm text-[var(--muted)] font-light tracking-wide leading-loose">
+                    Thank you for choosing SR Wellness Spa.<br>
+                    Our team will reach out shortly to confirm your appointment.
+                </p>
+                <div class="divider mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-6 text-center border-t border-[var(--border)]" style="background:var(--black);">
+        <h3 class="font-light text-white tracking-widest mb-2" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,5vw,2rem)">SR WELLNESS SPA</h3>
+        <p class="section-label mb-6">Buho, Silang, Cavite · Available 24/7</p>
+        <div class="divider mb-6"></div>
+        <p class="text-xs text-[var(--muted)] font-light tracking-widest">© 2025 SR Wellness Spa. All rights reserved.</p>
+    </footer>
+
+    <!-- CART BAR -->
+    <div id="cart" class="fixed bottom-0 left-0 right-0 z-50 translate-y-full transition-transform duration-500" style="background:rgba(8,8,8,0.97);border-top:1px solid var(--gold);">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-5 py-4">
+            <div class="min-w-0 flex-1">
+                <p class="section-label mb-1">Your Selection</p>
+                <p id="summaryText" class="text-white font-light truncate" style="font-family:'Cormorant Garamond',serif;font-size:1rem;">—</p>
+                <p id="priceDisplay" class="gold text-sm font-light mt-1"></p>
+            </div>
+            <button onclick="document.getElementById('booking-form').scrollIntoView({behavior:'smooth'})" class="btn-gold flex-shrink-0 w-full sm:w-auto">
+                Complete Booking ↓
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const durations = {
+            'Full Body Massage': '90 minutes',
+            'Combination Massage': '60 minutes',
+            'Signature Massage': '120 minutes',
+            'Korean Muguk Boyang': '90 minutes'
+        };
+
+        let booking = { service: '', therapist: '', price: 0 };
+        const audio = document.getElementById('spa-audio');
+
+        // Time slots every 30 min
+        const timeSelect = document.getElementById('timeSelect');
+        for (let h = 0; h < 24; h++) {
+            for (let m of [0, 30]) {
+                const hour12 = h % 12 === 0 ? 12 : h % 12;
+                const ampm = h < 12 ? 'AM' : 'PM';
+                const label = `${hour12}:${m === 0 ? '00' : '30'} ${ampm}`;
+                const opt = document.createElement('option');
+                opt.value = label;
+                opt.textContent = label;
+                timeSelect.appendChild(opt);
+            }
+        }
+
+        function enterSite() {
+            audio.volume = 0.2;
+            audio.play().catch(() => {});
+            const splash = document.getElementById('splash');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.remove();
+                document.body.classList.remove('splash-active');
+            }, 1000);
+        }
+
+        let activeServiceCard = null;
+        function selectService(name, price, btn) {
+            booking.service = name;
+            booking.price = price;
+
+            if (activeServiceCard) activeServiceCard.classList.remove('active');
+            activeServiceCard = btn;
+            btn.classList.add('active');
+
+            document.getElementById('formService').value = name;
+            document.getElementById('formDuration').value = durations[name] || '';
+            document.getElementById('formPrice').value = `₱${Math.floor(price * 0.90)} (10% off from ₱${price})`;
+
+            const sd = document.getElementById('serviceDisplay');
+            sd.textContent = name;
+            sd.classList.remove('text-[var(--muted)]', 'italic');
+            sd.style.color = 'var(--gold)';
+
+            const dd = document.getElementById('durationDisplay');
+            dd.textContent = durations[name] || '—';
+            dd.classList.remove('text-[var(--muted)]', 'italic');
+            dd.style.color = 'var(--text)';
+
+            updateSummary();
+        }
+
+        let activeTherapistCard = null;
+        function selectTherapist(name, card) {
+            booking.therapist = name;
+
+            if (activeTherapistCard) activeTherapistCard.classList.remove('active');
+            activeTherapistCard = card;
+            card.classList.add('active');
+
+            document.getElementById('formTherapist').value = name;
+            const td = document.getElementById('therapistDisplay');
+            td.textContent = name;
+            td.classList.remove('text-[var(--muted)]', 'italic');
+            td.style.color = 'var(--gold)';
+
+            updateSummary();
+        }
+
+        function toggleAddress(value) {
+            const field = document.getElementById('addressField');
+            const input = document.getElementById('completeAddress');
+            if (value === 'Outside (Home / Hotel)') {
+                field.classList.remove('hidden');
+                input.required = true;
+            } else {
+                field.classList.add('hidden');
+                input.required = false;
+                input.value = '';
+            }
+        }
+
+        function updateSummary() {
+            const cart = document.getElementById('cart');
+            const finalPrice = Math.floor(booking.price * 0.90);
+            document.getElementById('summaryText').textContent =
+                `${booking.service || '—'} · ${booking.therapist || 'Any Therapist'}`;
+            document.getElementById('priceDisplay').innerHTML =
+                booking.price ? `₱${finalPrice} <span style="text-decoration:line-through;color:var(--muted);font-size:0.75rem;">₱${booking.price}</span>` : '';
+            cart.classList.remove('translate-y-full');
+        }
+
+        // ─── EmailJS config — fill in after signing up at emailjs.com ───
+        const EMAILJS_PUBLIC_KEY  = '9Fb4-KpLEWBptdfwT';
+        const EMAILJS_SERVICE_ID  = 'service_95vcmca';
+        const EMAILJS_TEMPLATE_ID = 'template_78pn6wa';
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        async function submitBooking(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            const form = document.getElementById('bookingForm');
+            const fd   = new FormData(form);
+
+            try {
+                // 1. Send booking details to owner via Web3Forms
+                const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+                const json = await res.json();
+
+                if (json.success) {
+                    // 2. Send confirmation email to customer via EmailJS (non-fatal)
+                    try {
+                        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                            to_email:  fd.get('email'),
+                            to_name:   fd.get('Full Name'),
+                            phone:     fd.get('Mobile Number'),
+                            service:   document.getElementById('formService').value  || 'Not selected',
+                            duration:  document.getElementById('formDuration').value  || '—',
+                            therapist: document.getElementById('formTherapist').value || 'Any Therapist',
+                            date:      fd.get('Preferred Date'),
+                            time:      fd.get('Preferred Time'),
+                            location:  fd.get('Location Type'),
+                            address:   fd.get('Complete Address') || 'In-House',
+                            payment:   fd.get('Payment Method'),
+                        });
+                    } catch (emailErr) {
+                        console.warn('Customer email failed (booking still saved):', emailErr);
+                    }
+
+                    document.getElementById('bookingForm').classList.add('hidden');
+                    document.getElementById('successMsg').classList.remove('hidden');
+                    document.getElementById('cart').classList.add('translate-y-full');
+                } else {
+                    btn.textContent = 'CONFIRM BOOKING';
+                    btn.disabled = false;
+                    alert('Something went wrong. Please try again.');
+                }
+            } catch (err) {
+                btn.textContent = 'CONFIRM BOOKING';
+                btn.disabled = false;
+                alert('Network error. Please check your connection.');
+            }
+        }
+    </script>
+</body>
+</html>
