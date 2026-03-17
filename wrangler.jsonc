@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wellnessspa",
+  "compatibility_date": "2025-09-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "wellnesspa sample"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
